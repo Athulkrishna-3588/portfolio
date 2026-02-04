@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Athul Krishna – Web Developer Portfolio</title>
+    <meta name="description"
+        content="MERN stack developer portfolio of Athul Krishna – projects, skills, experience, and contact." />
+    <meta property="og:title" content="Athul Krishna – Web Developer" />
+    <meta property="og:description" content="MERN stack developer portfolio – projects, skills, experience, contact." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/preview.png" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💻</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // --- Theme toggle (light <-> dark) ---
+        const pref = localStorage.getItem('theme');
+        if (pref) { document.documentElement.setAttribute('data-theme', pref) }
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute('data-theme');
+            const next = cur === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        }
+        // --- Smooth scroll helper ---
+        function go(id) { document.querySelector(id).scrollIntoView({ behavior: 'smooth' }) }
+        // --- Fake form handler (replace with Formspree/Backend) ---
+        function submitForm(e) {
+            e.preventDefault();
+            const d = new FormData(e.target);
+            const name = d.get('name');
+            alert(`Thank you ${name}! I'll get back to you soon.`);
+            e.target.reset();
+        }
+    </script>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="brand">
+                <div class="logo" aria-hidden="true"></div>
+                <strong>Athul Krishna</strong>
+            </div>
+            <ul>
+                <li><a href="#projects" class="btn ghost" onclick="go('#projects')">Projects</a></li>
+                <li><a href="#skills" class="btn ghost" onclick="go('#skills')">Skills</a></li>
+                <li><a href="#experience" class="btn ghost" onclick="go('#experience')">Experience</a></li>
+                <li><a href="#contact" class="btn ghost" onclick="go('#contact')">Contact</a></li>
+                <li><button class="btn" onclick="toggleTheme()" aria-label="Toggle theme">🌓 Theme</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="section container hero" id="home">
+        <div>
+            <span class="tag">MERN Stack Developer • MCA @ MEA</span>
+            <h1>Building clean, fast, and user‑friendly web apps.</h1>
+            <p class="muted">I love crafting full‑stack experiences with <strong>React, Node.js, Express, and
+                    MongoDB</strong>. Explore my highlighted projects and feel free to reach out.</p>
+            <div class="chips" style="margin-top:14px">
+                <span class="pill">📍 Malappuram, Kerala</span>
+                <span class="pill">🎓 MCA (KTU)</span>
+                <span class="pill">💼 Open to Internships</span>
+            </div>
+            <div style="display:flex; gap:12px; margin-top:18px; flex-wrap:wrap">
+                <a class="btn" href="#projects" onclick="go('#projects')">See Projects</a>
+                <a class="btn ghost" href="#contact" onclick="go('#contact')">Contact Me</a>
+            </div>
+            <div class="resume" style="margin-top:18px">
+                <div class="card">
+                    <strong>Quick Intro</strong>
+                    <p class="muted" style="margin:6px 0 0">I'm Athul, a MERN developer focused on real‑world problem
+                        solving. Currently building academic and community projects with clean UI, strong auth, and
+                        solid database design.</p>
+                </div>
+                <a class="btn" href="./Resume.pdf" download>⬇️ Download resume(PDF)</a>
+            </div>
+        </div>
+        <div>
+            <img class="avatar"
+                src="photo.jpeg"
+                alt="Developer at desk" />
+        </div>
+    </header>
+
+    <div class="line container"></div>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section container">
+        <h2>Featured Projects</h2>
+        <p class="muted">A few selected works. More on my GitHub.</p>
+        <div class="grid grid-3" style="margin-top:12px">
+            <!-- Project 1 -->
+            <article class="project card">
+                <img src="https://images.unsplash.com/photo-1501147830916-ce44a6359892?q=80&w=800&auto=format&fit=crop"
+                    alt="Auto-rickshaw app UI" />
+                <div>
+                    <h3>VARAS – Auto Rickshaw Booking</h3>
+                    <p class="muted">City ride booking with passenger dashboard, fare estimate, secure payments, and
+                        role‑based access (passenger/driver/admin).</p>
+                    <div class="chips">
+                        <span class="kbd">React</span><span class="kbd">Node.js</span><span
+                            class="kbd">Express</span><span class="kbd">MongoDB</span>
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap">
+                    <a class="btn" href="#" target="_blank" rel="noopener">Live</a>
+                    <a class="btn ghost" href="#" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </article>
+            <!-- Project 2 -->
+            <article class="project card">
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=800&auto=format&fit=crop"
+                    alt="E-commerce dashboard" />
+                <div>
+                    <h3>MERN E‑commerce</h3>
+                    <p class="muted">Full‑stack shop with product CRUD, cart, orders, JWT auth, admin/seller dashboards,
+                        and Stripe/Razorpay integration.</p>
+                    <div class="chips">
+                        <span class="kbd">JWT</span><span class="kbd">Stripe / Razorpay</span><span
+                            class="kbd">Cloud</span>
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap">
+                    <a class="btn" href="#" target="_blank" rel="noopener">Live</a>
+                    <a class="btn ghost" href="#" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </article>
+            <!-- Project 3 -->
+            <article class="project card">
+                <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?q=80&w=800&auto=format&fit=crop"
+                    alt="Books and API" />
+                <div>
+                    <h3>Book Library API</h3>
+                    <p class="muted">Node/Express REST API with MongoDB for books – add, list, delete, and deploy on
+                        Render with Postman docs.</p>
+                    <div class="chips">
+                        <span class="kbd">Express</span><span class="kbd">MongoDB</span><span class="kbd">Render</span>
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap">
+                    <a class="btn" href="#" target="_blank" rel="noopener">Docs</a>
+                    <a class="btn ghost" href="#" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <div class="line container"></div>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section container">
+        <h2>Skills</h2>
+        <div class="chips" style="margin-top:10px">
+            <span class="pill">React</span>
+            <span class="pill">Vite</span>
+            <span class="pill">Node.js</span>
+            <span class="pill">Express</span>
+            <span class="pill">MongoDB</span>
+            <span class="pill">JWT & Auth</span>
+            <span class="pill">REST APIs</span>
+            <span class="pill">Git & GitHub</span>
+            <span class="pill">HTML5</span>
+            <span class="pill">CSS3</span>
+            <span class="pill">JavaScript (ES6+)</span>
+            <span class="pill">Bootstrap / Tailwind</span>
+        </div>
+    </section>
+
+    <div class="line container"></div>
+
+    <!-- EXPERIENCE / EDUCATION -->
+    <section id="experience" class="section container">
+        <h2>Experience & Education</h2>
+        <div class="grid grid-2" style="margin-top:8px">
+            <div class="card timeline">
+                <div class="tl-item">
+                    <h4>MCA – MEA Engineering College (KTU)</h4>
+                    <div class="muted">2025 – Present</div>
+                    <p class="muted">Focused on Data Structures, Web Programming, Algorithms, and Software Engineering.
+                    </p>
+                </div>
+                <div class="tl-item">
+                    <h4>B.Sc. Computer Science – Calicut University</h4>
+                    <div class="muted">Graduated 2025</div>
+                    <p class="muted">Built strong foundations in CS and completed multiple web projects.</p>
+                </div>
+            </div>
+            <div class="card">
+                <strong>Highlights</strong>
+                <ul>
+                    <li>Built 10+ mini‑projects and 3 full‑stack apps</li>
+                    <li>Comfortable with team collaboration & GitHub workflows</li>
+                    <li>Interested in AI‑integrations with MERN</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <div class="line container"></div>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section container">
+        <h2>Contact</h2>
+        <p class="muted">Have an opportunity, collaboration, or feedback? Send a message.</p>
+        <div class="card contact-card">
+            <form onsubmit="submitForm(event)">
+                <div>
+                    <label for="name">Your name</label>
+                    <input id="name" name="name" placeholder="Your name" required />
+                </div>
+                <div>
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="you@example.com" required />
+                </div>
+                <div style="grid-column:1/-1">
+                    <label for="msg">Message</label>
+                    <textarea id="msg" name="message" placeholder="Type your message..."></textarea>
+                </div>
+                <div>
+                    <button class="btn" type="submit">Send Message</button>
+                </div>
+            </form>
+            <div>
+                <div class="card" style="margin-bottom:12px">
+                    <strong>Direct Links</strong>
+                    <p class="muted" style="margin:6px 0">Email: <a
+                            href="mailto:athul1296krishna@gmail.com">athul1296krishna@gmail.com</a></p>
+                    <p class="muted" style="margin:6px 0">GitHub: <a href="#" target="_blank"
+                            rel="noopener">github.com/athul3588krishna</a></p>
+                    <p class="muted" style="margin:6px 0">LinkedIn: <a href="#" target="_blank"
+                            rel="noopener">linkedin.com/in/athul-krishna-48a75326b</a></p>
+                </div>
+                
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">© <span id="yr"></span> Athul Krishna • Built with ♥︎ and clean code.
+            
+    </footer>
+
+    <script>
+        // footer year
+        document.getElementById('yr').textContent = new Date().getFullYear();
+        // keyboard shortcuts
+        addEventListener('keydown', (e) => {
+            if (e.key === 't' || e.key === 'T') toggleTheme();
+            if (e.key === '/') {
+                e.preventDefault();
+                document.querySelector('#projects').scrollIntoView({ behavior: 'smooth' });
+            }
+        })
+    </script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Athul Krishna",
+    "jobTitle": "Web Developer",
+    "url": "https://your-domain.example",
+    "sameAs": ["https://github.com/athul-krishna", "https://linkedin.com/in/athul-krishna"],
+    "knowsAbout": ["React","Node.js","Express","MongoDB","JavaScript","HTML","CSS","REST APIs"],
+    "homeLocation": {"@type":"Place","name":"Malappuram, Kerala"}
+  }
+  </script>
+</body>
+
+</html>
